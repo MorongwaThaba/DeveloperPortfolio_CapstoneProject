@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chef's Favourite Meal | Capstone Project</title>
+    <!-- icon shown in browser tab -->
+    <link rel="icon" href="images/croppedLogo.png" type="image/png" />
+    <!-- external CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- Hero section -->
+    <header class="heroSection" id="home">
+      <nav class="topNav" aria-label="Main navigation">
+        <div class="navInner">
+          <!-- Logo container -->
+          <a href="#home" class="logoContainer" aria-label="Mira homepage">
+            <img
+              src="images/fullLogo.png"
+              alt="Mira full brand logo"
+              class="logoFull"
+            />
+            <img
+              src="images/croppedLogo.png"
+              alt="Mira cropped brand logo"
+              class="logoCropped"
+            />
+          </a>
+
+          <!-- mobile menu toggle-->
+          <button
+            class="menuToggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            type="button"
+          >
+            <span class="menuBar"></span>
+            <span class="menuBar"></span>
+            <span class="menuBar"></span>
+          </button>
+
+          <!-- navigation links -->
+          <ul class="navLinks" id="navLinks">
+            <li><a href="#recommendation">Recommendation</a></li>
+            <li><a href="#orders">Food Board</a></li>
+            <li><a href="#gallery">Atmosphere</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="heroContent wrapper">
+        <div class="heroTextBlock">
+          <p class="heroEyebrow">The Dining Recommendation Experience</p>
+
+          <h1 class="heroTitle">Created for those who live to explore.</h1>
+
+          <p class="heroText">
+            Inspired by the elegance of fine dining in Sandton, this newest
+            concept reimagines how our restaurant may assist in guiding our
+            customers through Portugal's rich culinary heritage. Let us know
+            what you're craving, and the experience will recommend a carefully
+            selected chef's favourite meal to help you navigate our menu.
+          </p>
+
+          <div class="heroActions">
+            <a href="#recommendation" class="primaryButton">
+              Disappear Into Mira
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- recommendation section -->
+      <section class="section recommendationSection" id="recommendation">
+        <div class="wrapper sectionGrid">
+          <!-- text left -->
+          <div class="sectionIntro">
+            <p class="sectionEyebrow">Chef's Selection</p>
+
+            <h2 class="sectionTitle">What are you craving?</h2>
+
+            <p class="sectionText">
+              Tell us the main ingredient you are in the mood for and we will
+              curate one of our chef's favourite recommendations from our menu.
+            </p>
+          </div>
+
+          <!-- card on right -->
+          <div class="contentCard">
+            <form id="ingredientForm" class="formBlock">
+              <label for="ingredientInput" class="formLabel">
+                Enter a main ingredient
+              </label>
+
+              <input
+                type="text"
+                id="ingredientInput"
+                class="textInput"
+                placeholder="e.g. beef, lemon, pork, chicken, garlic powder"
+                autocomplete="off"
+                required
+              />
+
+              <button type="submit" class="primaryButton">
+                Find Chef's Favourite Meal
+              </button>
+            </form>
+
+            <!-- feedback msg -->
+            <p id="messageText" class="messageText"></p>
+          </div>
+        </div>
+
+        <!-- featured recommendation: API -->
+        <div class="wrapper featuredWrapper">
+          <article class="featuredCard">
+            <div class="featuredImageArea">
+              <img
+                src="images/food.png"
+                alt="Featured meal presentation"
+                class="featuredImage"
+              />
+            </div>
+
+            <div class="featuredContent">
+              <p class="cardEyebrow">Today's Recommendation</p>
+              <h3 id="featuredMealName" class="cardTitle">
+                The chef's favourite selection will appear here
+              </h3>
+              <p id="featuredMealCopy" class="cardText">
+                Once you enter a main ingredient, a recommendation will be
+                prepared. When you're ready, you can save it as an open order
+                for your Mira Food Board.
+              </p>
+
+              <button type="button" id="saveOrderButton" class="primaryButton">
+                Save As Order
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- incomplete orders section -->
+      <section class="section ordersSection" id="orders">
+        <div class="wrapper sectionGrid">
+          <div class="sectionIntro">
+            <p class="sectionEyebrow">Mira Food Board</p>
+            <h2 class="sectionTitle">Your current dining selections</h2>
+            <p class="sectionText">
+              Each recommendation you save remains on your Mira Food Board until
+              it is marked as complete.
+            </p>
+          </div>
+
+          <!-- Orders js DOM -->
+          <div class="contentCard">
+            <div class="cardHeader">
+              <h3 class="cardTitleSmall">Saved Recommendations</h3>
+            </div>
+
+            <div id="ordersList" class="ordersList">
+              <p class="emptyText">no saved recommendations</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- complete orders form -->
+        <div class="wrapper completeOrderWrapper">
+          <div class="contentCard">
+            <p class="sectionEyebrow">Order Completion</p>
+
+            <h3 class="cardTitle">Mark order as complete</h3>
+
+            <p class="cardText">
+              Enter the order number to mark the dish as complete. If you would
+              like to keep all current selections on your Mira Food Board, enter
+              0.
+            </p>
+
+            <form id="completeOrderForm" class="formBlock">
+              <input
+                type="number"
+                id="orderNumberInput"
+                class="textInput"
+                min="0"
+                placeholder="Enter order number"
+              />
+
+              <button type="submit" class="primaryButton">
+                Mark As Complete
+              </button>
+            </form>
+
+            <!-- completion msg JS -->
+            <p id="orderStatusMessage" class="messageText"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery section -->
+      <section class="section gallerySection" id="gallery">
+        <div class="wrapper">
+          <div class="galleryIntro">
+            <p class="sectionEyebrow">The Atmosphere</p>
+
+            <h2 class="sectionTitle">
+              A setting shaped by richness and ritual.
+            </h2>
+
+            <p class="sectionText">
+              MIRA is Sandton’s newest destination, an intimate, design-driven
+              space blending dining, mixology, and late-night energy. Crafted
+              for those who move with style, MIRA offers a sensory escape where
+              culinary art meets sound, culture, and connection.
+            </p>
+          </div>
+
+          <div class="galleryGrid">
+            <article class="galleryCard">
+              <img
+                src="images/gallery/gal1.jpg"
+                alt="Dining interior image"
+                class="galleryImage"
+              />
+            </article>
+
+            <article class="galleryCard">
+              <img
+                src="images/gallery/gal2.jpg"
+                alt="Food presentation image"
+                class="galleryImage"
+              />
+            </article>
+
+            <article class="galleryCard">
+              <img
+                src="images/gallery/gal3.jpg"
+                alt="Cocktail bar image"
+                class="galleryImage"
+              />
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="siteFooter">
+      Copyright © 2026 Morongwa Thaba. Chef's Favourite Meal Capstone Project
+    </footer>
+
+    <!-- Orders -->
+    <script src="js/script.js"></script>
+    <!-- UI interaction -->
+    <script src="js/ui.js"></script>
+  </body>
+</html>
